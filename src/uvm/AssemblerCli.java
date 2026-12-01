@@ -9,8 +9,8 @@ import java.util.List;
  * Консольное приложение ассемблера УВМ.
  *
  * <p>Использование: {@code AssemblerCli <вход.asm> <выход.bin> [--test]}.
- * На этапе 1 программа переводится в промежуточное представление; в режиме
- * тестирования оно выводится на экран в формате полей и значений.
+ * Программа переводится в машинный код и записывается в двоичный файл.
+ * В режиме тестирования байты каждой команды выводятся на экран.
  */
 public final class AssemblerCli {
     private static final int MIN_ARGS = 2;
@@ -32,15 +32,33 @@ public final class AssemblerCli {
         }
         boolean testMode = args.length == MAX_ARGS && TEST_FLAG.equals(args[2]);
         try {
-            String source = Files.readString(Path.of(args[0]));
-            List<Instruction> program = new AsmParser().parse(source);
-            if (testMode) {
-                program.forEach(ins -> System.out.println(ins.toFields()));
-            }
-            System.out.println("Разобрано команд: " + program.size());
+            assemble(Path.of(args[0]), Path.of(args[1]), testMode);
         } catch (IOException | AsmException e) {
             System.err.println("Ошибка: " + e.getMessage());
             System.exit(1);
         }
+    }
+
+    /**
+     * Ассемблирует файл и записывает машинный код.
+     *
+     * @param input    исходный файл
+     * @param output   двоичный файл-результат
+     * @param testMode печатать ли байты команд
+     * @return число ассемблированных команд
+     * @throws IOException при ошибке чтения или записи
+     */
+    public static int assemble(Path input, Path output, boolean testMode) throws IOException {
+        List<Instruction> program = new AsmParser().parse(Files.readString(input));
+        if (testMode) {
+            program.forEach(ins -> System.out.println(Encoder.toHex(Encoder.encode(ins))));
+        }
+        Path parent = output.toAbsolutePath().getParent();
+        if (parent != null) {
+            Files.createDirectories(parent);
+        }
+        Files.write(output, Encoder.encodeAll(program));
+        System.out.println("Ассемблировано команд: " + program.size());
+        return program.size();
     }
 }
