@@ -16,6 +16,7 @@ public final class AllTests {
     public static void main(String[] args) throws Exception {
         AsmParserTest.run();
         EncoderTest.run();
+        MachineTest.run();
         if (Check.failures() > 0) {
             System.out.println("Упавших тестов: " + Check.failures());
             System.exit(1);

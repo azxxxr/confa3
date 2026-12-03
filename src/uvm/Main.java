@@ -8,21 +8,27 @@ import java.util.Arrays;
 public final class Main {
     private static final String USAGE = """
         Использование:
-          asm <вход.asm> <выход.bin> [--test]   ассемблировать программу""";
+          asm <вход.asm> <выход.bin> [--test]       ассемблировать программу
+          run <программа.bin> <дамп.csv> <от-до>    выполнить программу""";
 
     private Main() {
     }
 
     /**
-     * Запускает ассемблер.
+     * Запускает ассемблер или интерпретатор.
      *
      * @param args режим и его аргументы
      */
     public static void main(String[] args) {
-        if (args.length == 0 || !"asm".equals(args[0])) {
-            System.err.println(USAGE);
-            System.exit(2);
+        String mode = args.length == 0 ? "" : args[0];
+        String[] rest = args.length == 0 ? args : Arrays.copyOfRange(args, 1, args.length);
+        switch (mode) {
+            case "asm" -> AssemblerCli.main(rest);
+            case "run" -> InterpreterCli.main(rest);
+            default -> {
+                System.err.println(USAGE);
+                System.exit(2);
+            }
         }
-        AssemblerCli.main(Arrays.copyOfRange(args, 1, args.length));
     }
 }
