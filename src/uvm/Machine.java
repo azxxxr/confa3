@@ -55,7 +55,7 @@ public final class Machine {
             case LOAD_CONST -> registers[ins.b()] = ins.c();
             case READ -> registers[ins.b()] = data[checkAddress(ins.c())];
             case WRITE -> data[checkAddress(registers[ins.d()] + ins.c())] = registers[ins.b()];
-            case BITREVERSE -> throw new VmException("команда BITREV будет реализована на этапе 4");
+            case BITREVERSE -> registers[ins.c()] = Alu.bitReverse(registers[ins.b()]);
         }
     }
 

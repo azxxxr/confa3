@@ -5,7 +5,7 @@
 
 ## Текущий этап
 
-[Этап 3. Интерпретатор и операции с памятью](README3.md)
+[Этап 4. Реализация арифметико-логического устройства (АЛУ)](README4.md)
 
 Документация других этапов находится в их коммитах:
 
@@ -22,11 +22,11 @@ git switch --detach <коммит>
 Нужен JDK 17 или новее.
 
 ```bash
-./run.sh asm tests/data/copy_array.asm copy_array.bin
+./run.sh asm tests/data/bitreverse.asm bitreverse.bin
 ```
 
 ```bash
-./run.sh run copy_array.bin dump.csv 200-205
+./run.sh run bitreverse.bin dump.csv 300-303
 ```
 
 ```bash
