@@ -18,6 +18,7 @@ public final class AllTests {
         EncoderTest.run();
         MachineTest.run();
         AluTest.run();
+        TaskTest.run();
         if (Check.failures() > 0) {
             System.out.println("Упавших тестов: " + Check.failures());
             System.exit(1);

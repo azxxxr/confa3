@@ -1,0 +1,5 @@
+$ ./run.sh asm docs/examples/example1.asm example1.bin
+Ассемблировано команд: 32
+$ ./run.sh run example1.bin example1.csv 100-111
+Выполнено команд: 32
+Дамп памяти 100-111 сохранён в example1.csv

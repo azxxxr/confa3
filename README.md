@@ -5,7 +5,7 @@
 
 ## Текущий этап
 
-[Этап 4. Реализация арифметико-логического устройства (АЛУ)](README4.md)
+[Этап 5. Выполнение тестовой задачи](README5.md)
 
 Документация других этапов находится в их коммитах:
 
@@ -22,11 +22,11 @@ git switch --detach <коммит>
 Нужен JDK 17 или новее.
 
 ```bash
-./run.sh asm tests/data/bitreverse.asm bitreverse.bin
+./run.sh asm docs/examples/task.asm task.bin
 ```
 
 ```bash
-./run.sh run bitreverse.bin dump.csv 300-303
+./run.sh run task.bin task.csv 100-111
 ```
 
 ```bash

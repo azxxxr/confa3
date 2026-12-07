@@ -21,3 +21,7 @@ demo run copy_array.bin bad.csv 9-3
 demo asm tests/data/bitreverse.asm bitreverse.bin --test
 demo run bitreverse.bin bitreverse.csv 300-303
 cat bitreverse.csv
+echo
+demo asm docs/examples/task.asm task.bin
+demo run task.bin task.csv 100-111
+cat task.csv
